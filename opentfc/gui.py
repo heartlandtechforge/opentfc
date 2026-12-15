@@ -5,11 +5,14 @@ from __future__ import annotations
 import queue
 import threading
 import tkinter as tk
+from pathlib import Path
 from tkinter import messagebox, scrolledtext, ttk
 
 from . import paths
 from .cleaner import clean_directory, human_size
 from .privilege import is_elevated
+
+_ICON_PATH = Path(__file__).parent / "assets" / "icon.png"
 
 
 class App(ttk.Frame):
@@ -153,5 +156,9 @@ def main() -> None:
     root = tk.Tk()
     root.title("OpenTFC — Temp & Cache Cleaner")
     root.minsize(520, 420)
+    try:
+        root.iconphoto(True, tk.PhotoImage(file=str(_ICON_PATH)))
+    except tk.TclError:
+        pass  # missing/unreadable icon file is cosmetic, never fatal
     App(root)
     root.mainloop()

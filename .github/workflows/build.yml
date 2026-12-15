@@ -27,8 +27,39 @@ jobs:
       - name: Install PyInstaller
         run: pip install pyinstaller
 
-      - name: Build with PyInstaller
-        run: pyinstaller --onefile --windowed --name OpenTFC launcher.py
+      - name: Generate macOS .icns from the source icon
+        if: runner.os == 'macOS'
+        run: |
+          mkdir icon.iconset
+          for size in 16 32 128 256 512; do
+            sips -z $size $size opentfc/assets/icon.png --out "icon.iconset/icon_${size}x${size}.png"
+            double=$((size * 2))
+            sips -z $double $double opentfc/assets/icon.png --out "icon.iconset/icon_${size}x${size}@2x.png"
+          done
+          iconutil -c icns icon.iconset -o opentfc/assets/icon.icns
+
+      - name: Build with PyInstaller (Windows)
+        if: runner.os == 'Windows'
+        run: >
+          pyinstaller --onefile --windowed --name OpenTFC
+          --icon opentfc/assets/icon.ico
+          --add-data "opentfc/assets;opentfc/assets"
+          launcher.py
+
+      - name: Build with PyInstaller (macOS)
+        if: runner.os == 'macOS'
+        run: >
+          pyinstaller --onefile --windowed --name OpenTFC
+          --icon opentfc/assets/icon.icns
+          --add-data "opentfc/assets:opentfc/assets"
+          launcher.py
+
+      - name: Build with PyInstaller (Linux)
+        if: runner.os == 'Linux'
+        run: >
+          pyinstaller --onefile --windowed --name OpenTFC
+          --add-data "opentfc/assets:opentfc/assets"
+          launcher.py
 
       - name: Smoke test (Windows) — fail if the exe crashes on launch
         if: runner.os == 'Windows'
