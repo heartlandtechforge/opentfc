@@ -44,6 +44,15 @@ class CleanDirectoryTests(unittest.TestCase):
         self.assertEqual(result.deleted_count, 0)
         self.assertEqual(result.skipped_count, 0)
 
+    def test_dry_run_reports_without_deleting(self):
+        (self.root / "a.txt").write_text("hello")
+
+        result = clean_directory(self.root, log=lambda msg: None, dry_run=True)
+
+        self.assertEqual(result.deleted_count, 1)
+        self.assertEqual(result.freed_bytes, len("hello"))
+        self.assertTrue((self.root / "a.txt").exists())
+
 
 class HumanSizeTests(unittest.TestCase):
     def test_formats_bytes_up_to_terabytes(self):

@@ -74,7 +74,13 @@ def _entry_size(entry: Path) -> int:
     return total
 
 
-def clean_directory(path: Path, *, log: LogFn) -> CleanResult:
+def clean_directory(path: Path, *, log: LogFn, dry_run: bool = False) -> CleanResult:
+    """Empty a directory's contents, or just measure them if dry_run is set.
+
+    dry_run never calls unlink/rmtree, so it can't fail partway through a
+    permission check the way a real delete can — the reported count is an
+    estimate of what a real run would remove, not a guarantee.
+    """
     result = CleanResult()
 
     if not _is_safe_target(path):
@@ -92,6 +98,10 @@ def clean_directory(path: Path, *, log: LogFn) -> CleanResult:
 
     for entry in entries:
         size = _entry_size(entry)
+        if dry_run:
+            result.freed_bytes += size
+            result.deleted_count += 1
+            continue
         try:
             if entry.is_symlink() or entry.is_file():
                 entry.unlink()

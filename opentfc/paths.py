@@ -16,6 +16,8 @@ from pathlib import Path
 _SKIP_ACCOUNT_NAMES = {
     "default",
     "default user",
+    "defaultaccount",
+    "wdagutilityaccount",
     "public",
     "all users",
     ".localized",

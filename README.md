@@ -35,6 +35,8 @@ no Python install required. On the latest release page, under **Assets**:
   that expect their temp/cache folder to exist don't break.
 - Skips anything in use (e.g. locked by a running program) instead of
   failing — no forced reboot required.
+- "Preview only" mode shows what would be removed, and how much space it
+  would free, without deleting anything.
 
 It does **not** touch browser history, cookies, saved passwords, prefetch
 files, or the registry. That's out of scope on purpose.
@@ -58,6 +60,22 @@ pyinstaller --onefile --windowed --name OpenTFC launcher.py
 ```
 
 The resulting binary lands in `dist/`.
+
+## Scripted / headless use
+
+For cleaning many machines without clicking through a GUI each time, pass
+flags instead:
+
+```bash
+opentfc --clean                     # clean current user's temp folders
+opentfc --clean --browsers          # also clear browser caches
+opentfc --clean --browsers --all-users   # requires Administrator/root
+opentfc --dry-run --browsers        # preview only, nothing is deleted
+```
+
+Output is printed to the console and also written to a timestamped log file
+in the system temp directory — useful on Windows, where a `--windowed`
+build has no console to print to in the first place.
 
 ## Running the tests
 

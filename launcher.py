@@ -1,4 +1,4 @@
-from opentfc.gui import main
+from opentfc.cli import main
 
 if __name__ == "__main__":
     main()

@@ -7,7 +7,7 @@ requires-python = ">=3.9"
 license = { text = "MIT" }
 
 [project.scripts]
-opentfc = "opentfc.gui:main"
+opentfc = "opentfc.cli:main"
 
 [build-system]
 requires = ["setuptools>=61.0"]
