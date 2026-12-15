@@ -60,7 +60,7 @@ class App(ttk.Frame):
         self.dry_run_var = tk.BooleanVar(value=False)
         ttk.Checkbutton(
             self,
-            text="Preview only (show what would be removed, don't delete anything)",
+            text="Preview only (show what would be removed, will not delete anything)",
             variable=self.dry_run_var,
             command=self._update_button_label,
         ).grid(row=3, column=0, sticky="w", pady=(0, 8))
