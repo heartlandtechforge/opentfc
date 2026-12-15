@@ -28,7 +28,45 @@ jobs:
         run: pip install pyinstaller
 
       - name: Build with PyInstaller
-        run: pyinstaller --onefile --windowed --name OpenTFC opentfc/__main__.py
+        run: pyinstaller --onefile --windowed --name OpenTFC launcher.py
+
+      - name: Smoke test (Windows) — fail if the exe crashes on launch
+        if: runner.os == 'Windows'
+        run: |
+          $proc = Start-Process -FilePath "dist/OpenTFC.exe" -PassThru
+          Start-Sleep -Seconds 3
+          if ($proc.HasExited) {
+            Write-Error "OpenTFC.exe exited immediately (exit code $($proc.ExitCode))"
+            exit 1
+          }
+          Stop-Process -Id $proc.Id -Force
+
+      - name: Smoke test (macOS) — fail if the app crashes on launch
+        if: runner.os == 'macOS'
+        run: |
+          ./dist/OpenTFC.app/Contents/MacOS/OpenTFC &
+          pid=$!
+          sleep 3
+          if ! kill -0 "$pid" 2>/dev/null; then
+            echo "OpenTFC.app crashed immediately"
+            exit 1
+          fi
+          kill "$pid"
+
+      - name: Smoke test (Linux) — fail if the binary crashes on launch
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get install -y xvfb
+          xvfb-run -a bash -c '
+            ./dist/OpenTFC &
+            pid=$!
+            sleep 3
+            if ! kill -0 "$pid" 2>/dev/null; then
+              echo "OpenTFC crashed immediately"
+              exit 1
+            fi
+            kill "$pid"
+          '
 
       - name: Package Windows build
         if: runner.os == 'Windows'

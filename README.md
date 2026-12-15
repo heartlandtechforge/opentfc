@@ -54,7 +54,7 @@ target machine), build one with [PyInstaller](https://pyinstaller.org/):
 
 ```bash
 pip install pyinstaller
-pyinstaller --onefile --windowed --name OpenTFC opentfc/__main__.py
+pyinstaller --onefile --windowed --name OpenTFC launcher.py
 ```
 
 The resulting binary lands in `dist/`.
