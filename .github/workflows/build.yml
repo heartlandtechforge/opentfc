@@ -28,7 +28,7 @@ jobs:
         run: pip install pyinstaller
 
       - name: Build with PyInstaller
-        run: pyinstaller --onefile --windowed --name OpenTFC -m opentfc
+        run: pyinstaller --onefile --windowed --name OpenTFC opentfc/__main__.py
 
       - name: Package Windows build
         if: runner.os == 'Windows'
