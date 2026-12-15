@@ -1,0 +1,17 @@
+[project]
+name = "opentfc"
+version = "0.1.0"
+description = "A modern, open-source spiritual successor to OldTimer's TFC (Temp File Cleaner)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+
+[project.scripts]
+opentfc = "opentfc.gui:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["opentfc*"]
