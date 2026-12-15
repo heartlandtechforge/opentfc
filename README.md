@@ -7,6 +7,22 @@ and no longer reliable on current Windows versions, so this is a from-scratch
 rewrite with the same philosophy: no settings to get wrong, no bundled
 toolbars, just empty the temp folders and get out of the way.
 
+## Download
+
+Prebuilt binaries for Windows, macOS, and Linux are attached to each
+[release](https://github.com/heartlandtechforge/opentfc/releases/latest) —
+no Python install required. On the latest release page, under **Assets**:
+
+- **Windows** — download `OpenTFC-windows.exe`, then double-click it to run.
+  Windows SmartScreen may warn that it's from an unrecognized publisher
+  (it's unsigned); click **More info** → **Run anyway**.
+- **macOS** — download `OpenTFC-macos.zip`, unzip it, then **right-click
+  (or Control-click) `OpenTFC.app` → Open → Open** the first time (plain
+  double-clicking will be blocked by Gatekeeper since the app isn't
+  notarized). After that first approval it opens normally.
+- **Linux** — download `OpenTFC-linux`, then in a terminal:
+  `chmod +x OpenTFC-linux && ./OpenTFC-linux`
+
 ## What it does
 
 - Empties temp folders: the OS-wide temp directory (`Windows\Temp`, `/tmp`,
