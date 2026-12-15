@@ -7,6 +7,8 @@ and no longer reliable on current Windows versions, so this is a from-scratch
 rewrite with the same philosophy: no settings to get wrong, no bundled
 toolbars, just empty the temp folders and get out of the way.
 
+![OpenTFC main window, showing a preview of temp files that would be removed](docs/screenshot.png)
+
 ## Download
 
 Prebuilt binaries for Windows, macOS, and Linux are attached to each
